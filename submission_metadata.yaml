@@ -23,7 +23,7 @@ github_repo: "https://github.com/ROVENOM3/redrob-ranker"
 
 reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
 
-sandbox_url: "https://huggingface.co/spaces/ROVENOM3/redrob-ranker"   # Update after deploying HF Space
+sandbox_url: "https://huggingface.co/spaces/ROVENOM3/redrob-ranker"
 
 # ============================================================================
 # Compute environment
