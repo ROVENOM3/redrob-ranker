@@ -1,0 +1,74 @@
+# Redrob Hackathon — Submission Metadata
+# Filled and ready for portal submission
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "ROVENOM3"
+
+primary_contact:
+  name: "Aryan Goyal"
+  email: "aryangoyal784@gmail.com"
+  phone: "+91-XXXXXXXXXX"   # Fill in your phone number before submitting
+
+team_members:
+  - name: "Aryan Goyal"
+    email: "aryangoyal784@gmail.com"
+    role: "Solo — ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/ROVENOM3/redrob-ranker"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+sandbox_url: "https://huggingface.co/spaces/ROVENOM3/redrob-ranker"   # Update after deploying HF Space
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  hardware: "CPU only"
+  gpu: false
+  ram_gb: 16
+  os: "Windows 11"
+  python_version: "3.11"
+  runtime_seconds: 120   # ~2 minutes for 100K candidates
+
+# ============================================================================
+# Methodology summary (~200 words — evaluated at Stage 4)
+# ============================================================================
+methodology_summary: |
+  We built a rule-based candidate ranking system that scores 100,000 candidates
+  across five components: Career/Title Fit (35%), Skills Match (30%), Experience
+  Years (15%), Location (10%), and Education (5%). The final score is multiplied
+  by a behavioral signal modifier derived from Redrob's 23 platform signals.
+
+  The core insight is that the job description rewards deep, validated engineering
+  experience over keyword density. Skills are weighted by duration_months and
+  endorsements to resist keyword stuffing — a skill listed with zero duration or
+  endorsements carries near-zero weight. Career history title relevance and company
+  type (product companies vs. IT services firms) drive the largest scoring component.
+
+  Honeypot detection flags candidates with impossible profiles: expert proficiency
+  with zero duration months, timeline contradictions between stated and actual
+  career dates, and years_of_experience inconsistent with total career history.
+  61 honeypots were detected and excluded from the top-100 output.
+
+  Behavioral signals act as a multiplier (capped at 1.4×): recruiter_response_rate
+  is the strongest signal (low response = unavailable candidate), combined with
+  last_active_date recency decay, notice_period_days preference, github_activity_score,
+  and interview_completion_rate. The ranker runs in ~2 minutes on CPU with no GPU,
+  no external API calls, and under 1 GB RAM using streaming JSON parsing.
+
+# ============================================================================
+# AI tools declaration (honest disclosure required)
+# ============================================================================
+ai_tools_used:
+  - tool: "Google Gemini (Antigravity IDE)"
+    purpose: "Code generation, debugging, and architecture design for rank.py"
+  - tool: "None during ranking"
+    purpose: "The ranking step itself uses zero external AI APIs — CPU only"
+
+submission_file: "submission.csv"
