@@ -23,52 +23,67 @@ github_repo: "https://github.com/ROVENOM3/redrob-ranker"
 
 reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
 
-sandbox_url: "https://huggingface.co/spaces/ROVENOM3/redrob-ranker"
+sandbox_link: "https://huggingface.co/spaces/ROVENOM/redrob-ranker"
 
 # ============================================================================
 # Compute environment
 # ============================================================================
 compute:
-  hardware: "CPU only"
-  gpu: false
+  platform: "Windows 11 PC"
+  cpu_cores: 8
   ram_gb: 16
-  os: "Windows 11"
   python_version: "3.11"
-  runtime_seconds: 120   # ~2 minutes for 100K candidates
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
 
 # ============================================================================
-# Methodology summary (~200 words — evaluated at Stage 4)
-# ============================================================================
-methodology_summary: |
-  We built a rule-based candidate ranking system that scores 100,000 candidates
-  across five components: Career/Title Fit (35%), Skills Match (30%), Experience
-  Years (15%), Location (10%), and Education (5%). The final score is multiplied
-  by a behavioral signal modifier derived from Redrob's 23 platform signals.
-
-  The core insight is that the job description rewards deep, validated engineering
-  experience over keyword density. Skills are weighted by duration_months and
-  endorsements to resist keyword stuffing — a skill listed with zero duration or
-  endorsements carries near-zero weight. Career history title relevance and company
-  type (product companies vs. IT services firms) drive the largest scoring component.
-
-  Honeypot detection flags candidates with impossible profiles: expert proficiency
-  with zero duration months, timeline contradictions between stated and actual
-  career dates, and years_of_experience inconsistent with total career history.
-  61 honeypots were detected and excluded from the top-100 output.
-
-  Behavioral signals act as a multiplier (capped at 1.4×): recruiter_response_rate
-  is the strongest signal (low response = unavailable candidate), combined with
-  last_active_date recency decay, notice_period_days preference, github_activity_score,
-  and interview_completion_rate. The ranker runs in ~2 minutes on CPU with no GPU,
-  no external API calls, and under 1 GB RAM using streaming JSON parsing.
-
-# ============================================================================
-# AI tools declaration (honest disclosure required)
+# AI tools declaration
 # ============================================================================
 ai_tools_used:
-  - tool: "Google Gemini (Antigravity IDE)"
-    purpose: "Code generation, debugging, and architecture design for rank.py"
-  - tool: "None during ranking"
-    purpose: "The ranking step itself uses zero external AI APIs — CPU only"
+  - "Google Gemini (Antigravity IDE)"
+
+ai_usage_summary: |
+  Used Google Gemini (Antigravity IDE) for architecture discussion, code generation,
+  and debugging of rank.py. No candidate data was fed to any LLM. The ranking
+  step itself uses zero external AI APIs — pure rule-based Python, CPU only.
+
+# ============================================================================
+# Methodology summary (~200 words)
+# ============================================================================
+methodology_summary: |
+  Rule-based ranker with explicit reasoning capture. Five scoring components:
+  Career/Title Fit (35%), Skills Match (30%), Experience Years (15%), Location
+  (10%), Education (5%), combined with a multiplicative behavioral-signal modifier
+  derived from Redrob's 23 platform signals.
+
+  The title component is the decisive signal against keyword-stuffer traps: ML
+  Engineers, NLP Engineers, Search Engineers at product companies score high;
+  HR Managers, Accountants, and Civil Engineers score near-zero regardless of
+  listed skills. An endorsement-and-duration trust multiplier on skills catches
+  lazy keyword stuffing — a skill listed with zero months or zero endorsements
+  carries near-zero weight.
+
+  Honeypot detection flags impossible profiles: expert proficiency with zero
+  duration months, timeline contradictions, and years_of_experience inconsistent
+  with total career history. 61 honeypots were detected and excluded.
+
+  Behavioral signals act as a multiplier (capped at 1.4x): recruiter_response_rate
+  is the strongest signal (low response = unavailable candidate), combined with
+  last_active_date recency decay, notice_period_days preference, github_activity_score,
+  and interview_completion_rate. Runtime is ~2 minutes for 100K candidates on
+  CPU with no GPU, no external API calls, under 1 GB RAM using streaming JSON.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
 
 submission_file: "submission.csv"

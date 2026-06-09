@@ -1,6 +1,6 @@
-# Redrob Hackathon — Candidate Ranking System
+# Redrob Hackathon — Solo submission by Aryan Goyal (VENOMS)
 
-**Team:** ROVENOM3 | **Author:** Aryan Goyal | **Challenge:** Intelligent Candidate Discovery & Ranking
+**Team:** VENOMS | **Author:** Aryan Goyal | **Challenge:** Intelligent Candidate Discovery & Ranking
 
 ## 🚀 Reproduce Command
 
@@ -82,6 +82,6 @@ python validate_submission.py ./submission.csv
 
 ## 🖥️ Sandbox Demo
 
-Live demo: [HuggingFace Spaces — ROVENOM3/redrob-ranker](https://huggingface.co/spaces/ROVENOM3/redrob-ranker)
+Live demo: [HuggingFace Spaces — ROVENOM/redrob-ranker](https://huggingface.co/spaces/ROVENOM/redrob-ranker)
 
 Upload any `sample_candidates.json` to see the ranker produce a ranked CSV in real time.
